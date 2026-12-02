@@ -99,7 +99,7 @@ Sun Nov  9 09:26:12 2025
 |    0   N/A  N/A            4761      G   .../7182/usr/lib/firefox/firefox        273MiB |
 +-----------------------------------------------------------------------------------------+
 
-michael@spark-7d19:~$ free
+@spark-7d19:~$ free
                total        used        free      shared  buff/cache   available
 Mem:       125513720     5088412   118621120       20596     2728844   120425308
 Swap:       16777212           0    16777212
@@ -157,6 +157,42 @@ Vulnerabilities:
   Spectre v2:             Not affected
   Srbds:                  Not affected
   Tsx async abort:        Not affected
+```
+#### nvidia-smi topo - topology command
+This command runs natively only on Linux - see p.270 of CUDA for LLMs by Ell Arledge
+
+##### DGX Spark
+```
+spark-7d19:~$ nvidia-smi topo -m
+        GPU0    CPU Affinity    NUMA Affinity   GPU NUMA ID
+GPU0     X      0-19    0               N/A
+
+Legend:
+  X    = Self
+  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)
+  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node
+  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)
+  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)
+  PIX  = Connection traversing at most a single PCIe bridge
+  NV#  = Connection traversing a bonded set of # NVLinks
+```
+
+##### Dual RTX-A4500 NVL
+```
+13900ksd:~$ nvidia-smi topo -m
+        GPU0    GPU1    CPU Affinity    NUMA Affinity   GPU NUMA ID
+GPU0     X      PHB     0-31    0               N/A
+GPU1    PHB      X      0-31    0               N/A
+
+Legend:
+  X    = Self
+  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)
+  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node
+  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)
+  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)
+  PIX  = Connection traversing at most a single PCIe bridge
+  NV#  = Connection traversing a bonded set of # NVLinks
+
 ```
 
 ### Upgrade Java on NVIDIA DGX Spark
