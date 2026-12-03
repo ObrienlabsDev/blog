@@ -241,6 +241,8 @@ Legend:
 
 fixed 20261201:1900 - the bottom gpu had an incompletely seated NVLink bridge connection - pushed harder after shutting down the server
 Getting full 4x4 8 channel NVlink speed of 14 GB/s or 112 GB/s 
+
+see https://github.com/ObrienlabsDev/blog/issues/234
 ```
 ubuntu@13900ksd:~$ nvidia-smi
 Wed Dec  2 19:16:53 2026
