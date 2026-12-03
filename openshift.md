@@ -34,6 +34,14 @@ follow
 
 ### Lenovo P17 - RTX-5000
 - 54-05-db-52-24-6c
+
+cluster up on P17 using OCP 4.22.18
+<img width="1814" height="950" alt="Screenshot 2026-11-19 211634" src="https://github.com/user-attachments/assets/5e547845-ba66-47bc-92f1-4909fcd060ef" />
+
+with RFC1918 private IPs in public A DNS records.
+
+<img width="1447" height="84" alt="image" src="https://github.com/user-attachments/assets/80411e19-16b5-4033-9866-0e5db065b0ce" />
+
 ### Lenovo SR250v3 - RTX-A1000
 -
 
