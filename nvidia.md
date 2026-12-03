@@ -239,6 +239,142 @@ Legend:
 
 ```
 
+fixed 20261201:1900 - the bottom gpu had an incompletely seated NVLink bridge connection - pushed harder after shutting down the server
+Getting full 4x4 8 channel NVlink speed of 14 GB/s or 112 GB/s 
+```
+ubuntu@13900ksd:~$ nvidia-smi
+Wed Dec  2 19:16:53 2026
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.99.02              Driver Version: 595.99.02      CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA RTX A4500               Off |   00000000:01:00.0 Off |                  Off |
+| 30%   34C    P8              8W /  200W |      15MiB /  20470MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   1  NVIDIA RTX A4500               Off |   00000000:02:00.0 Off |                  Off |
+| 30%   34C    P8              9W /  200W |      15MiB /  20470MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            2126      G   /usr/lib/xorg/Xorg                        4MiB |
+|    1   N/A  N/A            2126      G   /usr/lib/xorg/Xorg                        4MiB |
++-----------------------------------------------------------------------------------------+
+
+ubuntu@13900ksd:~$ nvidia-smi nvlink --status
+GPU 0: NVIDIA RTX A4500 (UUID: GPU-898f04be-4440-1d50-e748-afe4f4f8abd0)
+         Link 0: 14.062 GB/s
+         Link 1: 14.062 GB/s
+         Link 2: 14.062 GB/s
+         Link 3: 14.062 GB/s
+GPU 1: NVIDIA RTX A4500 (UUID: GPU-b8cb79ee-a160-41d1-58e1-e6ff54fda49b)
+         Link 0: 14.062 GB/s
+         Link 1: 14.062 GB/s
+         Link 2: 14.062 GB/s
+         Link 3: 14.062 GB/s
+
+ubuntu@13900ksd:~$ nvidia-smi nvlink -c
+GPU 0: NVIDIA RTX A4500 (UUID: GPU-898f04be-4440-1d50-e748-afe4f4f8abd0)
+         Link 0, P2P is supported: true
+         Link 0, Access to system memory supported: true
+         Link 0, P2P atomics supported: true
+         Link 0, System memory atomics supported: true
+         Link 0, SLI is supported: true
+         Link 0, Link is supported: true
+         Link 1, P2P is supported: true
+         Link 1, Access to system memory supported: true
+         Link 1, P2P atomics supported: true
+         Link 1, System memory atomics supported: true
+         Link 1, SLI is supported: true
+         Link 1, Link is supported: true
+         Link 2, P2P is supported: true
+         Link 2, Access to system memory supported: true
+         Link 2, P2P atomics supported: true
+         Link 2, System memory atomics supported: true
+         Link 2, SLI is supported: true
+         Link 2, Link is supported: true
+         Link 3, P2P is supported: true
+         Link 3, Access to system memory supported: true
+         Link 3, P2P atomics supported: true
+         Link 3, System memory atomics supported: true
+         Link 3, SLI is supported: true
+         Link 3, Link is supported: true
+GPU 1: NVIDIA RTX A4500 (UUID: GPU-b8cb79ee-a160-41d1-58e1-e6ff54fda49b)
+         Link 0, P2P is supported: true
+         Link 0, Access to system memory supported: true
+         Link 0, P2P atomics supported: true
+         Link 0, System memory atomics supported: true
+         Link 0, SLI is supported: true
+         Link 0, Link is supported: true
+         Link 1, P2P is supported: true
+         Link 1, Access to system memory supported: true
+         Link 1, P2P atomics supported: true
+         Link 1, System memory atomics supported: true
+         Link 1, SLI is supported: true
+         Link 1, Link is supported: true
+         Link 2, P2P is supported: true
+         Link 2, Access to system memory supported: true
+         Link 2, P2P atomics supported: true
+         Link 2, System memory atomics supported: true
+         Link 2, SLI is supported: true
+         Link 2, Link is supported: true
+         Link 3, P2P is supported: true
+         Link 3, Access to system memory supported: true
+         Link 3, P2P atomics supported: true
+         Link 3, System memory atomics supported: true
+         Link 3, SLI is supported: true
+         Link 3, Link is supported: true
+
+ubuntu@13900ksd:~$ nvidia-smi topo -p2p n
+        GPU0    GPU1
+ GPU0   X       OK
+ GPU1   OK      X
+
+Legend:
+  X    = Self
+  OK   = Status Ok
+  CNS  = Chipset not supported
+  GNS  = GPU not supported
+  TNS  = Topology not supported
+  NS   = Not supported
+  U    = Unknown
+ubuntu@13900ksd:~$ nvidia-smi topo -p2p r
+        GPU0    GPU1
+ GPU0   X       OK
+ GPU1   OK      X
+
+Legend:
+  X    = Self
+  OK   = Status Ok
+  CNS  = Chipset not supported
+  GNS  = GPU not supported
+  TNS  = Topology not supported
+  NS   = Not supported
+  U    = Unknown
+
+ubuntu@13900ksd:~$ nvidia-smi topo -m
+        GPU0    GPU1    CPU Affinity    NUMA Affinity   GPU NUMA ID
+GPU0     X      NV4     0-31    0               N/A
+GPU1    NV4      X      0-31    0               N/A
+
+Legend:
+  X    = Self
+  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)
+  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node
+  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)
+  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)
+  PIX  = Connection traversing at most a single PCIe bridge
+  NV#  = Connection traversing a bonded set of # NVLinks
+
+```
 ### Upgrade Java on NVIDIA DGX Spark
 - https://github.com/ObrienlabsDev/blog/issues/144
 Install Java 25 with javac over the default 1.8 jre
