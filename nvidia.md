@@ -194,6 +194,49 @@ Legend:
   PIX  = Connection traversing at most a single PCIe bridge
   NV#  = Connection traversing a bonded set of # NVLinks
 
+check
+
+900ksd:~$ nvidia-smi nvlink --status
+GPU 0: NVIDIA RTX A4500 (UUID: GPU-898f04be-4440-1d50-e748-afe4f4f8abd0)
+NVML: Unable to retrieve Nvlink information as all links are inActive
+GPU 1: NVIDIA RTX A4500 (UUID: GPU-b8cb79ee-a160-41d1-58e1-e6ff54fda49b)
+NVML: Unable to retrieve Nvlink information as all links are inActive
+
+Peer to Peer link capability?
+ubuntu@13900ksd:~$ nvidia-smi nvlink -c
+GPU 0: NVIDIA RTX A4500 (UUID: GPU-898f04be-4440-1d50-e748-afe4f4f8abd0)
+GPU 1: NVIDIA RTX A4500 (UUID: GPU-b8cb79ee-a160-41d1-58e1-e6ff54fda49b)
+
+Peer to Peer matrix - NS vs OK
+ubuntu@13900ksd:~$ nvidia-smi topo -p2p n
+        GPU0    GPU1
+ GPU0   X       NS
+ GPU1   NS      X
+
+Legend:
+  X    = Self
+  OK   = Status Ok
+  CNS  = Chipset not supported
+  GNS  = GPU not supported
+  TNS  = Topology not supported
+  NS   = Not supported
+  U    = Unknown
+
+A read over any path (pci or nvl)
+ubuntu@13900ksd:~$ nvidia-smi topo -p2p r
+        GPU0    GPU1
+ GPU0   X       OK
+ GPU1   OK      X
+
+Legend:
+  X    = Self
+  OK   = Status Ok
+  CNS  = Chipset not supported
+  GNS  = GPU not supported
+  TNS  = Topology not supported
+  NS   = Not supported
+  U    = Unknown
+
 ```
 
 ### Upgrade Java on NVIDIA DGX Spark
