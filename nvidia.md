@@ -178,7 +178,10 @@ Legend:
 ```
 
 ##### Dual RTX-A4500 NVL
-In this case the PCI bus is being used instead of the NVLink 3.0 topology - fixing
+In this case the PCI bus is being used instead of the NVLink 4.0 topology - fixing
+
+<img width="2284" height="1139" alt="image" src="https://github.com/user-attachments/assets/8bc3312e-90af-4251-88ef-df2ec5f13caa" />
+
 ```
 13900ksd:~$ nvidia-smi topo -m
         GPU0    GPU1    CPU Affinity    NUMA Affinity   GPU NUMA ID
