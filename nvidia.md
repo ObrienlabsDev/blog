@@ -178,7 +178,45 @@ Legend:
 ```
 
 ##### Dual RTX-A4500 NVL
-In this case the PCI bus is being used instead of the NVLink 3.0 topology - fixing
+- https://github.com/ObrienlabsDev/blog/issues/234
+In this case the PCI bus is being used instead of the NVLink 3.0 topology - it used to be connected.  fixing (was not fully seated after a recent pcie cards case adjust)
+
+Note: NVL4 means 4 NVLink channels - not NVLink 4.0 - which is the next generation (Hopper), although Ada is the same generation - all NVLink connectors were removed from professional cards and only occur on data center cards after Ampere.
+working now
+```
+@13900ksd:~$ nvidia-smi topo -m
+        GPU0    GPU1    CPU Affinity    NUMA Affinity   GPU NUMA ID
+GPU0     X      NV4     0-31    0               N/A
+GPU1    NV4      X      0-31    0               N/A
+
+all 8 NVLink channels working
+@13900ksd:~$ nvidia-smi nvlink --status
+GPU 0: NVIDIA RTX A4500 (UUID: GPU-898f04be-4440-1d50-e748-afe4f4f8abd0)
+         Link 0: 14.062 GB/s
+         Link 1: 14.062 GB/s
+         Link 2: 14.062 GB/s
+         Link 3: 14.062 GB/s
+GPU 1: NVIDIA RTX A4500 (UUID: GPU-b8cb79ee-a160-41d1-58e1-e6ff54fda49b)
+         Link 0: 14.062 GB/s ...
+
+@13900ksd:~$ nvidia-smi nvlink -c
+GPU 0: NVIDIA RTX A4500 (UUID: GPU-898f04be-4440-1d50-e748-afe4f4f8abd0)
+         Link 0, P2P is supported: true
+         Link 0, Access to system memory supported: true
+         Link 0, P2P atomics supported: true
+         Link 0, System memory atomics supported: true
+         Link 0, SLI is supported: true
+         Link 0, Link is supported: true ...
+         Link 3, Link is supported: true
+GPU 1: NVIDIA RTX A4500 (UUID: GPU-b8cb79ee-a160-41d1-58e1-e6ff54fda49b)
+         Link 0, P2P is supported: true
+         Link 0, Access to system memory supported: true
+         Link 0, P2P atomics supported: true
+         Link 0, System memory atomics supported: true
+         Link 0, SLI is supported: true
+         Link 0, Link is supported: true ...
+         Link 3, Link is supported: true
+```
 
 <img width="2284" height="1139" alt="image" src="https://github.com/user-attachments/assets/8bc3312e-90af-4251-88ef-df2ec5f13caa" />
 
