@@ -178,7 +178,7 @@ Legend:
 ```
 
 ##### Dual RTX-A4500 NVL
-In this case the PCI bus is being used instead of the NVLink 4.0 topology - fixing
+In this case the PCI bus is being used instead of the NVLink 3.0 topology - fixing
 
 <img width="2284" height="1139" alt="image" src="https://github.com/user-attachments/assets/8bc3312e-90af-4251-88ef-df2ec5f13caa" />
 
@@ -243,7 +243,10 @@ Legend:
 ```
 
 fixed 20261201:1900 - the bottom gpu had an incompletely seated NVLink bridge connection - pushed harder after shutting down the server
-Getting full 4x4 8 channel NVlink speed of 14 GB/s or 112 GB/s 
+Getting full 4x4 8 channel NVlink 3.0 speed of 14 GB/s or 112 GB/s 
+
+
+Note: NVL4 means 4 NVLink channels - not NVLink 4.0 - which is the next generation (Hopper), although Ada is the same generation - all NVLink connectors were removed from professional cards and only occur on data center cards after Ampere.
 
 see https://github.com/ObrienlabsDev/blog/issues/234
 ```
