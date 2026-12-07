@@ -482,3 +482,144 @@ CUDA: 13.0
 GPU available: True
 GPU: NVIDIA GB10
 ```
+
+
+## CUDA Toolkit and Drivers
+### Ubuntu 24
+Ubuntu installs a version of CUDA - however nvcc will be 12.0
+
+```
+nvidia-smi
+Sun Dec  6 23:24:23 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.99.02              Driver Version: 595.99.02      CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA RTX A4500               Off |   00000000:01:00.0 Off |                  Off |
+| 30%   30C    P8              7W /  200W |      15MiB /  20470MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   1  NVIDIA RTX A4500               Off |   00000000:02:00.0 Off |                  Off |
+| 30%   32C    P8             17W /  200W |      15MiB /  20470MiB |      0%      Default |
+|                                         |                        |                  N/A |
+
+nvcc --version
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2023 NVIDIA Corporation
+Built on Fri_Jan__6_16:45:21_PST_2023
+Cuda compilation tools, release 12.0, V12.0.140
+Build cuda_12.0.r12.0/compiler.32267302_0
+
+lspci | grep -i nvidia
+0000:01:00.0 VGA compatible controller: NVIDIA Corporation GA102GL [RTX A4500] (rev a1)
+0000:01:00.1 Audio device: NVIDIA Corporation GA102 High Definition Audio Controller (rev a1)
+0000:02:00.0 VGA compatible controller: NVIDIA Corporation GA102GL [RTX A4500] (rev a1)
+0000:02:00.1 Audio device: NVIDIA Corporation GA102 High Definition Audio Controller (rev a1)
+
+upgrade toolkit
+
+ubuntu@13900ksd:~/wse_github/nvidia/nvbandwidth$ cd /tmp
+ubuntu@13900ksd:/tmp$ wget -O cuda-keyring_1.1-1_all.deb \
+  https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/cuda-keyring_1.1-1_all.deb
+--2026-12-06 23:36:28--  https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/cuda-keyring_1.1-1_all.deb
+Resolving developer.download.nvidia.com (developer.download.nvidia.com)... 23.222.17.231, 23.222.17.229
+Connecting to developer.download.nvidia.com (developer.download.nvidia.com)|23.222.17.231|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 4328 (4.2K) [application/x-deb]
+Saving to: ‘cuda-keyring_1.1-1_all.deb’
+
+cuda-keyring_1.1-1_all.deb                              100%[============================================================================================================================>]   4.23K  --.-KB/s    in 0s      
+
+2026-12-06 23:36:29 (706 MB/s) - ‘cuda-keyring_1.1-1_all.deb’ saved [4328/4328]
+
+ubuntu@13900ksd:/tmp$ sudo dpkg -i cuda-keyring_1.1-1_all.deb
+Selecting previously unselected package cuda-keyring.
+(Reading database… 212086 files and directories currently installed.)
+Preparing to unpack cuda-keyring_1.1-1_all.deb…
+Unpacking cuda-keyring (1.1-1)…
+Setting up cuda-keyring (1.1-1)…
+
+ubuntu@13900ksd:/tmp$ sudo apt update
+Get:1 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+Hit:2 http://ca.archive.ubuntu.com/ubuntu noble InRelease                                                                                                  
+Get:3 https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64  InRelease [1,578 B]                                                      
+Get:4 http://ca.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+Hit:5 http://ca.archive.ubuntu.com/ubuntu noble-backports InRelease
+Get:6 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1,258 kB]
+Get:7 https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64  Packages [2,159 kB]
+Get:8 http://ca.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1,542 kB]    
+Get:9 http://ca.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [326 kB]                   
+Get:10 http://ca.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2,073 kB]
+Get:11 http://ca.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [471 kB]
+Get:12 http://ca.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1,730 kB]
+Fetched 9,813 kB in 1s (7,972 kB/s)                             
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+97 packages can be upgraded. Run 'apt list --upgradable' to see them.
+ubuntu@13900ksd:/tmp$ sudo apt install cuda-toolkit-13-2
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+The following additional packages will be installed:
+  cuda-cccl-13-2 cuda-command-line-tools-13-2 cuda-compiler-13-2 cuda-crt-13-2 cuda-cudart-13-2 cuda-cudart-dev-13-2 cuda-culibos-dev-13-2 cuda-cuobjdump-13-2 cuda-cupti-13-2 cuda-cupti-dev-13-2 cuda-cuxxfilt-13-2
+  cuda-documentation-13-2 cuda-driver-dev-13-2 cuda-gdb-13-2 cuda-libraries-13-2 cuda-libraries-dev-13-2 cuda-nsight-13-2 cuda-nsight-compute-13-2 cuda-nsight-systems-13-2 cuda-nvcc-13-2 cuda-nvdisasm-13-2
+  cuda-nvml-dev-13-2 cuda-nvprune-13-2 cuda-nvrtc-13-2 cuda-nvrtc-dev-13-2 cuda-nvtx-13-2 cuda-opencl-13-2 cuda-profiler-api-13-2 cuda-sandbox-dev-13-2 cuda-sanitizer-13-2 cuda-tileiras-13-2
+  cuda-toolkit-13-2-config-common cuda-toolkit-13-config-common cuda-toolkit-config-common cuda-tools-13-2 cuda-visual-tools-13-2 default-jre default-jre-headless gds-tools-13-2 libcublas-13-2 libcublas-dev-13-2
+  libcufft-13-2 libcufft-dev-13-2 libcufile-13-2 libcufile-dev-13-2 libcuobjclient-13-2 libcuobjclient-dev-13-2 libcurand-13-2 libcurand-dev-13-2 libcusolver-13-2 libcusolver-dev-13-2 libcusparse-13-2
+  libcusparse-dev-13-2 libnpp-13-2 libnpp-dev-13-2 libnvfatbin-13-2 libnvfatbin-dev-13-2 libnvjitlink-13-2 libnvjitlink-dev-13-2 libnvjpeg-13-2 libnvjpeg-dev-13-2 libnvptxcompiler-13-2 libnvvm-13-2 libxcb-cursor0
+  libxcb-xinerama0 libxcb-xinput0 nsight-compute-2026.1.1 nsight-systems-2025.6.3 openjdk-21-jre openjdk-21-jre-headless
+Suggested packages:
+  fonts-ipafont-gothic fonts-ipafont-mincho fonts-wqy-microhei | fonts-wqy-zenhei fonts-indic
+The following NEW packages will be installed:
+  cuda-cccl-13-2 cuda-command-line-tools-13-2 cuda-compiler-13-2 cuda-crt-13-2 cuda-cudart-13-2 cuda-cudart-dev-13-2 cuda-culibos-dev-13-2 cuda-cuobjdump-13-2 cuda-cupti-13-2 cuda-cupti-dev-13-2 cuda-cuxxfilt-13-2
+  cuda-documentation-13-2 cuda-driver-dev-13-2 cuda-gdb-13-2 cuda-libraries-13-2 cuda-libraries-dev-13-2 cuda-nsight-13-2 cuda-nsight-compute-13-2 cuda-nsight-systems-13-2 cuda-nvcc-13-2 cuda-nvdisasm-13-2
+  cuda-nvml-dev-13-2 cuda-nvprune-13-2 cuda-nvrtc-13-2 cuda-nvrtc-dev-13-2 cuda-nvtx-13-2 cuda-opencl-13-2 cuda-profiler-api-13-2 cuda-sandbox-dev-13-2 cuda-sanitizer-13-2 cuda-tileiras-13-2 cuda-toolkit-13-2
+  cuda-toolkit-13-2-config-common cuda-toolkit-13-config-common cuda-toolkit-config-common cuda-tools-13-2 cuda-visual-tools-13-2 default-jre default-jre-headless gds-tools-13-2 libcublas-13-2 libcublas-dev-13-2
+  libcufft-13-2 libcufft-dev-13-2 libcufile-13-2 libcufile-dev-13-2 libcuobjclient-13-2 libcuobjclient-dev-13-2 libcurand-13-2 libcurand-dev-13-2 libcusolver-13-2 libcusolver-dev-13-2 libcusparse-13-2
+  libcusparse-dev-13-2 libnpp-13-2 libnpp-dev-13-2 libnvfatbin-13-2 libnvfatbin-dev-13-2 libnvjitlink-13-2 libnvjitlink-dev-13-2 libnvjpeg-13-2 libnvjpeg-dev-13-2 libnvptxcompiler-13-2 libnvvm-13-2 libxcb-cursor0
+  libxcb-xinerama0 libxcb-xinput0 nsight-compute-2026.1.1 nsight-systems-2025.6.3 openjdk-21-jre openjdk-21-jre-headless
+0 upgraded, 71 newly installed, 0 to remove and 97 not upgraded.
+Need to get 3,327 MB of archives.
+After this operation, 6,681 MB of additional disk space will be used.
+Do you want to continue? [Y/n] 
+
+
+different versions now
+
+ubuntu@13900ksd:~$ nvcc --version
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2023 NVIDIA Corporation
+Built on Fri_Jan__6_16:45:21_PST_2023
+Cuda compilation tools, release 12.0, V12.0.140
+Build cuda_12.0.r12.0/compiler.32267302_0
+
+ubuntu@13900ksd:~$ /usr/local/cuda-13.2/bin/nvcc --version
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2026 NVIDIA Corporation
+Built on Fri_May_08_10:53:34_AM_PDT_2026
+Cuda compilation tools, release 13.2, V13.2.86
+Build cuda_13.2.r13.2/compiler.37953736_0
+
+add to path in ~/.bashrc
+export PATH="/usr/local/cuda-13.2/bin:$PATH"
+
+ubuntu@13900ksd:~$ sudo nano ~/.bashrc 
+ubuntu@13900ksd:~$ echo $PATH
+/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+ubuntu@13900ksd:~$ source ~/.bashrc 
+ubuntu@13900ksd:~$ echo $PATH
+/usr/local/cuda-13.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+
+ubuntu@13900ksd:~$ nvcc --version
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2026 NVIDIA Corporation
+Built on Fri_May_08_10:53:34_AM_PDT_2026
+Cuda compilation tools, release 13.2, V13.2.86
+Build cuda_13.2.r13.2/compiler.37953736_0
+
+
+```
