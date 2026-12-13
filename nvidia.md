@@ -626,3 +626,20 @@ Build cuda_13.2.r13.2/compiler.37953736_0
 
 
 ```
+
+
+## Ubuntu 24 - enable GPU passthrough with NVIDIA Toolkit
+
+```
+  176  sudo apt install docker.io
+  177  cd wse_github/obrienlabsdev/
+  183  git clone git@github.com:ObrienlabsDev/machine-learning
+  185  cd machine-learning/
+  187  nano environments/windows/src/tflow.py 
+  188  sudo ./build.sh 
+  189  nvidia-smi
+  191  sudo apt-get install -y nvidia-container-toolkit
+  193  sudo nvidia-ctk runtime configure --runtime=docker
+  194  sudo systemctl restart docker
+  195  sudo ./build.sh 
+```
