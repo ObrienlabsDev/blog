@@ -7,8 +7,17 @@
 # NVIDIA Cloud
 - https://brev.nvidia.com/environment/new/public?gpu=H200
 
-# NVIDIA NPN
+# NVIDIA NPN - NVIDIA Partner Network
+- incognito browser - https://nvid.nvidia.com/dashboard
+- https://github.com/ObrienlabsDev/private/blob/main/partner.md#nvidia
+- https://ui.licensing.nvidia.com/software-downloads
 
+# NVIDIA NVAIE
+- NVAIE on DGX Spark
+- https://docs.nvidia.com/dgx/dgx-spark/nvaie-quickstart.html
+- https://enterpriseproductregistration.nvidia.com/?LicType=Eval&ProductFamily=NVAIE_DGX_SPARK
+- https://catalog.ngc.nvidia.com/
+- 
 # NVIDIA NGC
 - application hub - https://nvid.nvidia.com/login
 - https://org.ngc.nvidia.com/subscriptions
