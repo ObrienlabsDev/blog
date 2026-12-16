@@ -13,7 +13,13 @@
 - https://catalog.ngc.nvidia.com/orgs/nvidia/-/collections/nvidia-ai-enterprise-infra-7/-
 - https://catalog.ngc.nvidia.com/orgs/nvidia/runai/collections/run-ai-self-hosted/-?_lr=1
 
-# CUDA
+# Nvidia Equipment and Frameworks
+
+## BMC - Baseboard Management Controller
+- https://docs.nvidia.com/dgx/dgxh100-user-guide/bmc.html
+
+## BCM - Base Command 
+## CUDA
 - Cuda on Ubuntu - https://github.com/ObrienlabsDev/blog/blob/main/ubuntu.md#cuda
 
 ## NVIDIA Training
