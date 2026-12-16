@@ -21,7 +21,10 @@
 ## BMC - Baseboard Management Controller
 - https://docs.nvidia.com/dgx/dgxh100-user-guide/bmc.html
 
-## BCM - Base Command 
+
+## BCM - Base Command Manager
+(Bright Cluster Manager) - https://developer.nvidia.com/bright-cluster-manager
+
 ## CUDA
 - Cuda on Ubuntu - https://github.com/ObrienlabsDev/blog/blob/main/ubuntu.md#cuda
 
