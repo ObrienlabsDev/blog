@@ -520,9 +520,44 @@ openshift-network-operator                    2m57s       Warning   DNSConfigFor
 openshift-network-operator                    2m30s       Warning   DNSConfigForming   pod/network-operator-76d8987977-mgjsn                            Nameserver limits were exceeded, some nameservers have been omitted, the applied nameserver line is: 192.168.0.188 64.71.255.204 64.71.255.198
 openshift-ovn-kubernetes                      3m39s       Warning   DNSConfigForming   pod/ovnkube-control-plane-f64cf54c7-f5v7g                        Nameserver limits were exceeded, some nameservers have been omitted, the applied nameserver line is: 192.168.0.188 64.71.255.204 64.71.255.198
 openshift-ovn-kubernetes                      3m18s       Warning   DNSConfigForming   pod/ovnkube-node-kc79p                                           Nameserver limits were exceeded, some nameservers have been omitted, the applied nameserver line is: 192.168.0.188 64.71.255.204 64.71.255.198
+```
 
+## Lenovo SR250v3 b - 20261229
 
-
+```
+Host details
+UUID
+d61e4c9c-006e-e8d0-3459-e2e38e74de32
+Manufacturer
+Lenovo
+Product
+ThinkSystem SR250 V3
+Serial number
+JZ019GTL
+Memory capacity
+32.00 GiB
+CPU model name
+Intel(R) Xeon(R) 6325P
+CPU cores and clock speed
+8 cores (hyper-threaded) at 0 MHz
+CPU architecture
+x86_64
+Hardware type
+Bare metal
+BMC address
+0.0.0.0
+Boot mode
+uefi
+3 Disks
+Name	Role	Limitations	Drive type	Size	Serial	Model	WWN 
+sda (bootable)	Installation disk		SSD	2.00 TB	S753NL0Y208735W	Samsung_SSD_870	0x5002538f552202b1
+sdb	None		SSD	960.20 GB	0026051W0X7N	SSSTC_ER3-CD960A	0x538f60161097b716
+sdc (bootable)	None	
+HDD	124.62 GB	A053081900000F7D	USB_Flash_Drive	0x5000000000000001
+NICs
+Name	MAC address	IPv4 address	IPv6 address	Speed
+eno1	10:e1:8e:b4:92:6f	10.4.0.29/24		1000 Mbps
+eno2	10:e1:8e:b4:92:70	10.2.0.109/16		1000 Mbps
 
 ```
 
