@@ -31,6 +31,9 @@ follow
 ## Equipment
 - see devices.yaml - I will be using the Lenovo SR250 blade for non-GPU testing and a spare Lenovo P17 RTX-5000/TU-104 for GPU testing before going pre-production using an RTX-A6000/GA-102
 
+- <img width="575" height="553" alt="Screenshot 2027-01-01 at 01 00 37" src="https://github.com/user-attachments/assets/5ed8ee71-3a90-44d4-b183-4ce97b2df7b2" />
+
+
 
 ### Lenovo P17 - RTX-5000
 - 54-05-db-52-24-6c
