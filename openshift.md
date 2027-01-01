@@ -29,7 +29,7 @@ follow
 - https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html/installing_on_a_single_node/preparing-to-install-sno
 
 ## Equipment
-- see devices.yaml - I will be using the Lenovo SR250 blade for non-GPU testing and a spare Lenovo P17 RTX-5000/TU-104 for GPU testing before going pre-production using an RTX-A6000/GA-102
+- see [devices.yaml](https://github.com/GoogleDistributedCloud/GDCBareMetal/blob/main/src/bmctl/devices.csv) - I will be using the Lenovo SR250 blade for non-GPU testing and a spare Lenovo P17 RTX-5000/TU-104 for GPU testing before going pre-production using an RTX-A6000/GA-102
 
 - <img width="575" height="553" alt="Screenshot 2027-01-01 at 01 00 37" src="https://github.com/user-attachments/assets/5ed8ee71-3a90-44d4-b183-4ce97b2df7b2" />
 
